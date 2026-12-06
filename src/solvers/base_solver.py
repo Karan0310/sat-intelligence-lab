@@ -1,5 +1,4 @@
-
-from abc import ABC, abstractmethod
+﻿from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Optional
 
@@ -12,6 +11,11 @@ class SolverResult:
     solver_name: str
     model: Optional[list[int]] = None
     statistics: Optional[dict] = None
+
+    def __getitem__(self, key: str):
+        if not hasattr(self, key):
+            raise KeyError(key)
+        return getattr(self, key)
 
 
 class BaseSolver(ABC):
