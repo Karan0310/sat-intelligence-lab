@@ -1,5 +1,5 @@
 ﻿from pathlib import Path
-from connection import get_connection
+from src.database.connection import get_connection
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 

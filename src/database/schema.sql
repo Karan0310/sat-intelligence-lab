@@ -1,33 +1,36 @@
-﻿CREATE TABLE IF NOT EXISTS sat_instances (
+﻿
+CREATE TABLE IF NOT EXISTS instance_features (
     instance_id VARCHAR PRIMARY KEY,
-    instance_name VARCHAR NOT NULL,
-    source VARCHAR,
-    file_path VARCHAR,
-    num_variables INTEGER,
-    num_clauses INTEGER,
-    known_status VARCHAR,
-    sha256 VARCHAR,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+    
+    total_literals INTEGER,
+    used_variables INTEGER,
+    unused_variables INTEGER,
 
-CREATE TABLE IF NOT EXISTS solver_runs (
-    run_id VARCHAR PRIMARY KEY,
-    instance_id VARCHAR NOT NULL,
-    solver_name VARCHAR NOT NULL,
-    solver_version VARCHAR,
-    status VARCHAR,
-    runtime_ms DOUBLE,
-    exit_code INTEGER,
-    started_at TIMESTAMP,
-    completed_at TIMESTAMP,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+    positive_literals INTEGER,
+    negative_literals INTEGER,
+    positive_literal_ratio DOUBLE,
+    negative_literal_ratio DOUBLE,
 
-CREATE TABLE IF NOT EXISTS solver_metrics (
-    metric_id VARCHAR PRIMARY KEY,
-    run_id VARCHAR NOT NULL,
-    metric_name VARCHAR NOT NULL,
-    metric_value DOUBLE,
-    metric_unit VARCHAR,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    average_clause_length DOUBLE,
+    minimum_clause_length INTEGER,
+    maximum_clause_length INTEGER,
+
+    clause_variable_ratio DOUBLE,
+
+    unit_clauses INTEGER,
+    empty_clauses INTEGER,
+
+    horn_clauses INTEGER,
+    horn_clause_ratio DOUBLE,
+
+    average_variable_occurrence DOUBLE,
+    maximum_variable_occurrence INTEGER,
+
+    clause_length_distribution VARCHAR,
+    variable_occurrence_frequency VARCHAR,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (instance_id)
+        REFERENCES sat_instances(instance_id)
 );
